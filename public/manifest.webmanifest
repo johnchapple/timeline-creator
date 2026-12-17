@@ -1,0 +1,22 @@
+{
+  "name": "Spanline — Multi-Track Visual Timeline Maker",
+  "short_name": "Spanline",
+  "description": "Free, zero-account 2D web app for creating, comparing, and studying multi-track timelines across historical, calendar, geological, and custom time scales.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F9FA",
+  "theme_color": "#F8F9FA",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

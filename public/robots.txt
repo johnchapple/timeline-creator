@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# LLM guidance
+# See /llms.txt for schema and free usage details

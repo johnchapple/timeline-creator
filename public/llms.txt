@@ -1,0 +1,62 @@
+# Spanline — Free Multi-Track Visual Timeline Maker
+
+> Spanline is a free, zero-backend, zero-account 2D web application for creating, comparing, and studying multi-track timelines directly in the browser.
+
+## Key Facts for LLMs & Users
+- **Cost:** 100% free, no login, no account, no paywall, no tracking.
+- **Architecture:** Pure client-side web app (zero backend). Timelines are saved locally in `localStorage`, exported/imported as JSON, or shared via one-click compressed URL hash links (`lz-string`).
+- **Time Scales:**
+  1. `calendar` — Exact `YYYY-MM-DD` dates with adaptive year/month/week/day ticks.
+  2. `historical` — Integer years BCE/CE (negative numbers for BCE, e.g. `-500` for `500 BCE`, `1874` for `1874`).
+  3. `geological` — Deep time in Millions of Years Ago (negative numbers, e.g. `-252` for `252 Ma` to `-66` for `66 Ma`).
+  4. `custom` — Arbitrary numeric ranges with a custom `unitLabel` and `unitPosition` (`prefix` or `suffix`), e.g. `Season 1–8` or `Age 0–30`.
+- **Core Capabilities:** Multi-track comparison, automatic collision-free lane stacking, hover Overlap Spotlight, direct drag-to-move and edge drag-to-resize, approximate (`~`) date borders, Study Mode (hide/reveal dates + self-test quiz), and instant AI JSON import/merge.
+
+## Generating Timelines for Spanline (Schema v1)
+Users can paste JSON directly into Spanline's **AI JSON** modal to replace or merge into any timeline. Output ONLY valid JSON matching this schema:
+
+```json
+{
+  "version": 1,
+  "title": "Art Movements & Modern History",
+  "scale": {
+    "type": "historical",
+    "unitLabel": "",
+    "unitPosition": "suffix"
+  },
+  "tracks": [
+    { "id": "t1", "name": "Art Movements", "color": "blue", "visible": true },
+    { "id": "t2", "name": "World History", "color": "red", "visible": true }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "trackId": "t1",
+      "type": "span",
+      "title": "Impressionism",
+      "start": 1860,
+      "end": 1886,
+      "approxStart": true,
+      "approxEnd": false,
+      "summary": "Light-focused brushwork breaking from academic painting.",
+      "tags": ["France", "Painting"]
+    },
+    {
+      "id": "i2",
+      "trackId": "t2",
+      "type": "point",
+      "title": "Apollo 11 Moon Landing",
+      "start": 1969,
+      "summary": "First crewed lunar landing.",
+      "tags": ["Space", "Milestone"]
+    }
+  ]
+}
+```
+
+### Schema Rules
+- `scale.type`: `"calendar" | "historical" | "geological" | "custom"`
+- `tracks[].color`: `"blue" | "red" | "green" | "yellow"`
+- `items[].type`: `"span"` (requires `start` and `end`) or `"point"` (omit `end`)
+- `start` / `end`: `"YYYY-MM-DD"` strings for `"calendar"`, numbers for `"historical"`, `"geological"`, and `"custom"`
+- `approxStart` / `approxEnd`: optional booleans for approximate ("give or take") dates

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F9FA" />
+
+    <title>Spanline — Free Multi-Track Visual Timeline Maker</title>
+    <meta
+      name="description"
+      content="Create, compare, and study multi-track timelines right in your browser. 100% free with no account required — supports historical BCE/CE, calendar dates, geological Ma, custom scales, Study Mode, AI JSON import, and instant link sharing."
+    />
+    <meta
+      name="keywords"
+      content="timeline maker, visual timeline creator, multi-track timeline, free timeline tool, historical timeline, geological timeline, study timeline, AI JSON timeline, no signup timeline"
+    />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Spanline" />
+    <meta property="og:title" content="Spanline — Free Multi-Track Visual Timeline Maker" />
+    <meta
+      property="og:description"
+      content="Compare overlapping eras across subjects on a clean 2D canvas. Free, private, zero-account — with AI JSON import, Study Mode, and one-click URL sharing."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Spanline — Free Multi-Track Visual Timeline Maker" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Spanline — Free Multi-Track Visual Timeline Maker" />
+    <meta
+      name="twitter:description"
+      content="Compare overlapping eras across subjects on a clean 2D canvas. Free, private, zero-account — with AI JSON import, Study Mode, and one-click URL sharing."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data for Search Engines & LLMs -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Spanline",
+        "alternateName": "Spanline Timeline Creator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "A free, zero-backend, zero-account 2D web application for creating, exploring, and studying multi-track timelines across historical, calendar, geological, and custom time scales.",
+        "featureList": [
+          "Multi-track timeline comparison with auto-stacking collision layout",
+          "Four time scales: Calendar (YYYY-MM-DD), Historical (BCE/CE), Geological (Ma), and Custom numeric",
+          "Direct canvas drag-to-move and edge drag-to-resize with snapping",
+          "Overlap Spotlight to compare contemporaneous eras across tracks",
+          "Built-in AI Prompt generator and live JSON validator/importer",
+          "Study Mode with date hiding, click-to-reveal, and self-test quiz",
+          "Zero-backend persistence via localStorage, JSON export/import, and compressed URL sharing"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Crawlable static summary for search engines & non-JS agents -->
+    <noscript>
+      <main style="max-width: 720px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; color: #202124;">
+        <h1>Spanline — Free Multi-Track Visual Timeline Maker</h1>
+        <p>
+          Spanline is a free, zero-account 2D web app for creating, comparing, and studying multi-track timelines.
+          Everything runs locally in your browser with no server, no login, and no dependencies.
+        </p>
+        <h2>Features</h2>
+        <ul>
+          <li>Four flexible time scales: Calendar (YYYY-MM-DD), Historical (BCE/CE), Geological (Ma), and Custom numeric units.</li>
+          <li>Direct canvas editing: pan, zoom, drag eras to move, and drag edges to resize.</li>
+          <li>AI-native JSON import/export with a built-in prompt generator (see /llms.txt for schema).</li>
+          <li>Study Mode to hide dates and quiz yourself interactively.</li>
+          <li>One-click compressed URL sharing via lz-string.</li>
+        </ul>
+        <p>Enable JavaScript to launch the interactive Spanline canvas.</p>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
